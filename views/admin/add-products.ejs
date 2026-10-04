@@ -1,0 +1,220 @@
+<%- include("partials/header") %>
+
+
+    <body class="bg-gray-100">
+
+        <div class="flex">
+
+            <%- include("partials/admin-sidebar") %>
+
+                <main class="flex-1 ml-64 min-h-screen p-10">
+
+                    <!-- Page Content -->
+                    <div class="mb-10">
+
+                        <h1 class="text-4xl font-bold">
+                            Add New Product
+                        </h1>
+
+                        <p class="text-gray-500 mt-2">
+                            Fill in the product information below.
+                        </p>
+
+                    </div>
+
+                    <form action="/admin/products" method="POST" enctype="multipart/form-data" class="space-y-8">
+
+                        <div class="bg-white rounded-2xl shadow-lg p-8">
+
+                            <div class="grid lg:grid-cols-2 gap-8">
+
+                                <!-- Product Name -->
+
+                                <div>
+
+                                    <label class="block font-semibold mb-2">
+                                        Product Name
+                                    </label>
+
+                                    <input type="text" name="name" required
+                                        class="w-full border rounded-lg px-4 py-3 focus:outline-none focus:ring-2 focus:ring-black">
+
+                                </div>
+
+                                <!-- Category -->
+
+                                <div>
+
+                                    <label class="block font-semibold mb-2">
+                                        Category
+                                    </label>
+
+                                    <select name="category" class="w-full border rounded-lg px-4 py-3">
+
+                                        <option value="">Select Category</option>
+                                        <option>T-Shirts</option>
+                                        <option>Tracksuits</option>
+                                        <option>Shirts</option>
+                                        <option>Hoodies</option>
+                                        <option>Trousers</option>
+                                        <option>Shorts</option>
+                                        <option>caroucel</option>
+                                    </select>
+
+                                </div>
+
+                                <!-- Brand -->
+
+                                <div>
+
+                                    <label class="block font-semibold mb-2">
+                                        Brand
+                                    </label>
+
+                                    <input type="text" name="brand" value="Dalussy Wears"
+                                        class="w-full border rounded-lg px-4 py-3">
+
+                                </div>
+
+                                <!-- Price -->
+
+                                <div>
+
+                                    <label class="block font-semibold mb-2">
+                                        Price (₦)
+                                    </label>
+
+                                    <input type="number" name="price" required
+                                        class="w-full border rounded-lg px-4 py-3">
+
+                                </div>
+
+                                <!-- Stock -->
+
+                                <div>
+
+                                    <label class="block font-semibold mb-2">
+                                        Stock Quantity
+                                    </label>
+
+                                    <input type="number" name="stock" required
+                                        class="w-full border rounded-lg px-4 py-3">
+
+                                </div>
+
+                                <!-- Sizes -->
+
+                                <div>
+
+                                    <label class="block font-semibold mb-2">
+                                        Available Sizes
+                                    </label>
+
+                                    <input type="text" name="sizes" placeholder="S, M, L, XL"
+                                        class="w-full border rounded-lg px-4 py-3">
+
+                                </div>
+
+                            </div>
+
+                        </div>
+
+                        <!-- Description -->
+
+                        <div class="bg-white rounded-2xl shadow-lg p-8">
+
+                            <label class="block font-semibold mb-2">
+
+                                Product Description
+
+                            </label>
+
+                            <textarea rows="6" name="description"
+                                class="w-full border rounded-lg p-4 resize-none"></textarea>
+
+                        </div>
+
+                        <!-- Image Upload -->
+
+                        <div class="bg-white rounded-2xl shadow-lg p-8">
+
+                            <label class="block font-semibold mb-4">
+
+                                Product Image
+
+                            </label>
+
+                            <input type="file" id="imageInput" name="image" accept="image/*"
+                                class="w-full border rounded-lg p-3">
+
+                            <div class="mt-6">
+
+                                <img id="preview" src="" class="hidden w-64 h-64 object-cover rounded-xl border">
+
+                            </div>
+
+                        </div>
+
+                        <!-- Options -->
+
+                        <div class="bg-white rounded-2xl shadow-lg p-8">
+
+                            <div class="flex items-center gap-3">
+
+                                <input type="checkbox" name="featured" class="w-5 h-5">
+
+                                <label>
+
+                                    Feature this product on homepage
+
+                                </label>
+
+                            </div>
+
+                        </div>
+
+                        <!-- Buttons -->
+
+                        <div class="flex gap-4">
+
+                            <button type="submit"
+                                class="bg-black text-white px-8 py-4 rounded-xl hover:bg-gray-800 transition">
+
+                                Save Product
+
+                            </button>
+
+                            <button type="reset" class="bg-gray-300 px-8 py-4 rounded-xl hover:bg-gray-400 transition">
+
+                                Reset
+
+                            </button>
+
+                        </div>
+
+                    </form>
+                </main>
+        </div>
+
+        <script>
+
+            const imageInput = document.getElementById("imageInput");
+            const preview = document.getElementById("preview");
+
+            imageInput.addEventListener("change", function () {
+
+                const file = this.files[0];
+
+                if (file) {
+
+                    preview.src = URL.createObjectURL(file);
+
+                    preview.classList.remove("hidden");
+
+                }
+
+            });
+
+        </script>
+
+        <%_ include("partials/footer") %>

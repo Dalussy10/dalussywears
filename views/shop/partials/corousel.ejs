@@ -1,0 +1,50 @@
+<div class="post-slider">
+    <h1 class="slider-title">New Wears</h1>
+    <i class="fas fa-chevron-left prev"></i>
+    <i class="fas fa-chevron-right next"></i>
+
+    <div class="post-wrapper">
+
+        <!-- <div class="post">
+            <img src="./img/full.jpg" alt="Shop" class="slider-image">
+            <a href="" class="btn first-btn">
+                <ion-icon name="bag" aria-hidden="true"></ion-icon>
+                <span>Shop Now</span>
+            </a>
+        </div>
+
+        <div class="post">
+            <img src="./img/sweat-pants.jpg" alt="Shop" class="slider-image">
+            <a href="" class="btn first-btn">
+                <ion-icon name="bag" aria-hidden="true"></ion-icon>
+                <span>Shop Now</span>
+            </a>
+        </div>
+        <div class="post">
+            <img src="./img/track-suit2.jpg" alt="Shop" class="slider-image">
+            <a href="" class="btn first-btn">
+                <ion-icon name="bag" aria-hidden="true"></ion-icon>
+                <span>Shop Now</span>
+            </a>
+        </div>
+
+        <div class="post">
+            <img src="./img/trouses.jpg" alt="Shop" class="slider-image">
+            <a href="" class="btn first-btn">
+                <ion-icon name="bag" aria-hidden="true"></ion-icon>
+                <span>Shop Now</span>
+            </a>
+        </div> -->
+        <% caroucel.forEach(product=> { %>
+            <div class="post">
+                <img src="/uploads/<%= product.image %>" alt="Shop" class="slider-image">
+                <a href="" class="btn first-btn">
+                    <ion-icon name="bag" aria-hidden="true"></ion-icon>
+                    <span>Shop Now</span>
+                </a>
+            </div>
+            <% }) %>
+
+
+    </div>
+</div>

@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Order Details | Dalussy Wears</title>
+
+    <link rel="stylesheet" href="/css/output.css">
+
+</head>
+
+<body class="bg-gray-100">
+
+    <div class="flex min-h-screen">
+
+        <!-- Sidebar -->
+
+        <%- include("partials/admin-sidebar") %>
+
+            <!-- Main Content -->
+
+            <main class="flex-1 ml-72 p-8">
+
+                <!-- Header -->
+
+                <div class="flex justify-between items-center mb-8">
+
+                    <div>
+
+                        <h1 class="text-4xl font-bold">
+
+                            Order #<%= order.orderNumber %>
+
+                        </h1>
+
+                        <p class="text-gray-500 mt-2">
+
+                            Created on <%= order.createdAt.toLocaleDateString() %>
+
+                        </p>
+
+                    </div>
+
+                    <div class="flex gap-3">
+
+                        <a href="/admin/orders" class="px-5 py-3 bg-gray-300 rounded-xl">
+
+                            Back
+
+                        </a>
+
+                        <button onclick="window.print()" class="px-5 py-3 bg-black text-white rounded-xl">
+
+                            Print Invoice
+
+                        </button>
+
+                    </div>
+
+                </div>
+
+                <!-- Top Cards -->
+
+                <div class="grid lg:grid-cols-3 gap-6 mb-8">
+
+                    <!-- Customer -->
+
+                    <div class="bg-white rounded-2xl shadow p-6">
+
+                        <h2 class="text-xl font-semibold mb-4">
+
+                            Customer
+
+                        </h2>
+
+                        <p class="font-bold">
+
+                            <%= order.customerName %>
+
+                        </p>
+
+                        <p class="text-gray-500">
+
+                            <%= order.email %>
+
+                        </p>
+
+                        <p class="text-gray-500">
+
+                            <%= order.phone %>
+
+                        </p>
+
+                    </div>
+
+                    <!-- Shipping -->
+
+                    <div class="bg-white rounded-2xl shadow p-6">
+
+                        <h2 class="text-xl font-semibold mb-4">
+
+                            Shipping Address
+
+                        </h2>
+
+                        <p>
+
+                            <%= order.address %>
+
+                        </p>
+
+                    </div>
+
+                    <!-- Payment -->
+
+                    <div class="bg-white rounded-2xl shadow p-6">
+
+                        <h2 class="text-xl font-semibold mb-4">
+
+                            Payment
+
+                        </h2>
+
+                        <p>
+
+                            Method:
+                            <strong>
+
+                                <%= order.paymentMethod %>
+
+                            </strong>
+
+                        </p>
+
+                        <p class="mt-2">
+
+                            Status:
+
+                            <span class="bg-green-100 text-green-700 px-3 py-1 rounded-full">
+
+                                <%= order.paymentStatus %>
+
+                            </span>
+
+                        </p>
+
+                    </div>
+
+                </div>
+
+                <!-- Products -->
+
+                <div class="bg-white rounded-2xl shadow overflow-hidden mb-8">
+
+                    <div class="p-6 border-b">
+
+                        <h2 class="text-2xl font-semibold">
+
+                            Ordered Products
+
+                        </h2>
+
+                    </div>
+
+                    <table class="w-full">
+
+                        <thead class="bg-gray-50">
+
+                            <tr>
+
+                                <th class="text-left p-5">Image</th>
+                                <th class="text-left p-5">Product</th>
+                                <th class="text-left p-5">Price</th>
+                                <th class="text-left p-5">Qty</th>
+                                <th class="text-left p-5">Subtotal</th>
+
+                            </tr>
+
+                        </thead>
+
+                        <tbody>
+
+                            <% order.items.forEach(item=>{ %>
+
+                                <tr class="border-t">
+
+                                    <td class="p-5">
+
+                                        <img src="/uploads/<%= item.image %>" class="w-16 h-16 object-cover rounded-lg">
+
+                                    </td>
+
+                                    <td class="p-5 font-semibold">
+
+                                        <%= item.name %>
+
+                                    </td>
+
+                                    <td class="p-5">
+
+                                        ₦<%= item.price.toLocaleString() %>
+
+                                    </td>
+
+                                    <td class="p-5">
+
+                                        <%= item.quantity %>
+
+                                    </td>
+
+                                    <td class="p-5 font-semibold">
+
+                                        ₦<%= (item.price * item.quantity).toLocaleString() %>
+
+                                    </td>
+
+                                </tr>
+
+                                <% }) %>
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+                <!-- Totals -->
+
+                <div class="grid lg:grid-cols-2 gap-6">
+
+                    <!-- Status -->
+
+                    <div class="bg-white rounded-2xl shadow p-6">
+
+                        <h2 class="text-xl font-semibold mb-6">
+
+                            Update Order Status
+
+                        </h2>
+
+                        <form action="/admin/orders/update/<%= order._id %>" method="POST">
+
+                            <select name="status" class="w-full border rounded-xl p-4 mb-4">
+
+                                <option <%=order.status=="Pending" ?"selected":"" %>>
+
+                                    Pending
+
+                                </option>
+
+                                <option <%=order.status=="Processing" ?"selected":"" %>>
+
+                                    Processing
+
+                                </option>
+
+                                <option <%=order.status=="Shipped" ?"selected":"" %>>
+
+                                    Shipped
+
+                                </option>
+
+                                <option <%=order.status=="Delivered" ?"selected":"" %>>
+
+                                    Delivered
+
+                                </option>
+
+                                <option <%=order.status=="Cancelled" ?"selected":"" %>>
+
+                                    Cancelled
+
+                                </option>
+
+                            </select>
+
+                            <button class="bg-black text-white px-6 py-3 rounded-xl">
+
+                                Update Status
+
+                            </button>
+
+                        </form>
+
+                    </div>
+
+                    <!-- Summary -->
+
+                    <div class="bg-white rounded-2xl shadow p-6">
+
+                        <h2 class="text-xl font-semibold mb-6">
+
+                            Order Summary
+
+                        </h2>
+
+                        <div class="space-y-4">
+
+                            <div class="flex justify-between">
+
+                                <span>
+
+                                    Subtotal
+
+                                </span>
+
+                                <span>
+
+                                    ₦<%= order.subtotal.toLocaleString() %>
+
+                                </span>
+
+                            </div>
+
+                            <div class="flex justify-between">
+
+                                <span>
+
+                                    Delivery Fee
+
+                                </span>
+
+                                <span>
+
+                                    ₦<%= order.deliveryFee.toLocaleString() %>
+
+                                </span>
+
+                            </div>
+
+                            <hr>
+
+                            <div class="flex justify-between text-2xl font-bold">
+
+                                <span>
+
+                                    Total
+
+                                </span>
+
+                                <span>
+
+                                    ₦<%= order.total.toLocaleString() %>
+
+                                </span>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </main>
+
+    </div>
+
+</body>
+
+</html>

@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Payment Successful</title>
+
+    <link rel="stylesheet" href="/css/output.css">
+
+</head>
+
+<body class="bg-gray-100">
+
+    <%- include("../partials/navbar") %>
+
+    <main class="pt-28">
+
+        <section class="max-w-3xl mx-auto px-6 py-16">
+
+            <div class="bg-white rounded-3xl shadow-lg p-10 text-center">
+
+                <!-- Success Icon -->
+
+                <div class="w-24 h-24 mx-auto bg-green-100 rounded-full flex items-center justify-center">
+
+                    <span class="text-5xl">✅</span>
+
+                </div>
+
+                <h1 class="text-4xl font-black mt-8">
+
+                    Payment Successful
+
+                </h1>
+
+                <p class="text-gray-500 mt-4">
+
+                    Thank you for shopping with Dalussy Wears.
+                </p>
+
+                <!-- Order Details -->
+
+                <div class="mt-10 bg-gray-50 rounded-2xl p-6 text-left">
+
+                    <h2 class="font-bold text-xl mb-5">
+
+                        Order Information
+                    </h2>
+
+                    <div class="space-y-3">
+
+                        <div class="flex justify-between">
+
+                            <span>Order Number</span>
+
+                            <strong>#<%= order.orderNumber %></strong>
+
+                        </div>
+
+                        <div class="flex justify-between">
+
+                            <span>Customer</span>
+
+                            <strong><%= order.customerName %></strong>
+
+                        </div>
+
+                        <div class="flex justify-between">
+
+                            <span>Email</span>
+
+                            <strong><%= order.email %></strong>
+
+                        </div>
+
+                        <div class="flex justify-between">
+
+                            <span>Total Paid</span>
+
+                            <strong>
+                                ₦<%= Number(order.total).toLocaleString() %>
+                            </strong>
+
+                        </div>
+
+                        <div class="flex justify-between">
+
+                            <span>Status</span>
+
+                            <span class="bg-green-100 text-green-700 px-3 py-1 rounded-full">
+
+                                Paid
+                            </span>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+                <!-- Actions -->
+
+                <div class="grid md:grid-cols-2 gap-4 mt-10">
+
+                    <a
+                        href="/order-tracking/<%= order._id %>"
+                        class="bg-black text-white py-4 rounded-xl text-center">
+
+                        Track Order
+
+                    </a>
+
+                    <a
+                        href="/shop"
+                        class="border border-black py-4 rounded-xl text-center">
+
+                        Continue Shopping
+
+                    </a>
+
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+    <%- include("../partials/footer") %>
+
+</body>
+
+</html>

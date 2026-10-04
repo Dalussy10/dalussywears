@@ -1,0 +1,212 @@
+<aside class="fixed left-0 top-0 h-screen w-72 bg-white border-r border-gray-200 flex flex-col">
+
+    <!-- Logo -->
+
+    <div class="h-20 flex items-center justify-center border-b">
+
+        <a href="/admin/dashboard" class="text-3xl font-black tracking-wide">
+
+            DALUSSY
+
+            <span class="text-gray-500">
+
+                WEARS
+
+            </span>
+
+        </a>
+
+    </div>
+
+    <!-- Navigation -->
+
+    <div class="flex-1 overflow-y-auto py-6">
+
+        <p class="px-6 mb-3 text-xs uppercase tracking-widest text-gray-400">
+
+            Main
+
+        </p>
+
+        <nav class="space-y-1 px-4">
+
+            <a href="/admin/dashboard" class="flex items-center gap-3 px-4 py-3 rounded-xl transition
+                <%= activePage === 'dashboard' ? 'bg-black text-white' : 'text-gray-700 hover:bg-gray-100' %>">
+
+                <span>🏠</span>
+
+                <span>Dashboard</span>
+
+            </a>
+
+            <a href="/admin/analytics" class="flex items-center gap-3 px-4 py-3 rounded-xl transition
+                <%= activePage === 'analytics' ? 'bg-black text-white' : 'text-gray-700 hover:bg-gray-100' %>">
+
+                <span>📈</span>
+
+                <span>Analytics</span>
+
+            </a>
+
+        </nav>
+
+        <p class="px-6 mt-8 mb-3 text-xs uppercase tracking-widest text-gray-400">
+
+            Catalog
+
+        </p>
+
+        <nav class="space-y-1 px-4">
+
+            <a href="/admin/products" class="flex items-center gap-3 px-4 py-3 rounded-xl transition
+                <%= activePage === 'products' ? 'bg-black text-white' : 'text-gray-700 hover:bg-gray-100' %>">
+
+                <span>👕</span>
+
+                <span>Products</span>
+
+            </a>
+
+            <a href="/admin/add-product" class="flex items-center gap-3 px-4 py-3 rounded-xl transition
+                <%= activePage === 'add-product' ? 'bg-black text-white' : 'text-gray-700 hover:bg-gray-100' %>">
+
+                <span>➕</span>
+
+                <span>Add Product</span>
+
+            </a>
+
+            <a href="/admin/categories" class="flex items-center gap-3 px-4 py-3 rounded-xl transition
+                <%= activePage === 'categories' ? 'bg-black text-white' : 'text-gray-700 hover:bg-gray-100' %>">
+
+                <span>📦</span>
+
+                <span>Categories</span>
+
+            </a>
+
+        </nav>
+
+        <p class="px-6 mt-8 mb-3 text-xs uppercase tracking-widest text-gray-400">
+
+            Sales
+
+        </p>
+
+        <nav class="space-y-1 px-4">
+
+            <a href="/admin/orders" class="flex items-center gap-3 px-4 py-3 rounded-xl transition
+                <%= activePage === 'orders' ? 'bg-black text-white' : 'text-gray-700 hover:bg-gray-100' %>">
+
+                <span>🛒</span>
+
+                <span>Orders</span>
+
+            </a>
+
+            <a href="/admin/customers" class="flex items-center gap-3 px-4 py-3 rounded-xl transition
+                <%= activePage === 'customers' ? 'bg-black text-white' : 'text-gray-700 hover:bg-gray-100' %>">
+
+                <span>👥</span>
+
+                <span>Customers</span>
+
+            </a>
+
+        </nav>
+
+        <p class="px-6 mt-8 mb-3 text-xs uppercase tracking-widest text-gray-400">
+
+            Store
+
+        </p>
+
+        <nav class="space-y-1 px-4">
+
+            <a href="/admin/settings" class="flex items-center gap-3 px-4 py-3 rounded-xl transition
+                <%= activePage === 'settings' ? 'bg-black text-white' : 'text-gray-700 hover:bg-gray-100' %>">
+
+                <span>⚙️</span>
+
+                <span>Settings</span>
+
+            </a>
+
+            <a href="/admin/profile" class="flex items-center gap-3 px-4 py-3 rounded-xl transition
+                <%= activePage === 'profile' ? 'bg-black text-white' : 'text-gray-700 hover:bg-gray-100' %>">
+
+                <span>👤</span>
+
+                <span>Profile</span>
+
+            </a>
+
+        </nav>
+
+    </div>
+
+    <!-- Footer -->
+
+    <div class="border-t p-6">
+
+        <% if(admin){ %>
+
+            <div class="flex items-center gap-4">
+
+                <div
+                    class="w-12 h-12 rounded-full bg-black text-white flex items-center justify-center font-bold text-lg">
+
+                    <%= admin.name.charAt(0).toUpperCase() %>
+
+                </div>
+
+                <div class="flex-1">
+
+                    <h3 class="font-semibold">
+
+                        <%= admin.name %>
+
+                    </h3>
+
+                    <p class="text-sm text-gray-500 truncate">
+
+                        <%= admin.email %>
+
+                    </p>
+
+                </div>
+
+            </div>
+
+            <% } else { %>
+
+                <div class="flex items-center gap-4">
+
+                    <div class="w-12 h-12 rounded-full bg-gray-300"></div>
+
+                    <div>
+
+                        <p class="font-semibold">
+
+                            Administrator
+
+                        </p>
+
+                    </div>
+
+                </div>
+
+                <% } %>
+
+                    <a href="/admin/logout"
+                        class="mt-6 flex items-center justify-center gap-2 bg-red-500 hover:bg-red-600 text-white py-3 rounded-xl transition">
+
+                        <span>🚪</span>
+
+                        <span>Logout</span>
+
+                    </a>
+
+    </div>
+
+</aside>

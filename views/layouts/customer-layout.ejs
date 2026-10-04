@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title><%= title %></title>
+
+    <link rel="stylesheet" href="/css/output.css">
+
+</head>
+
+<body class="bg-gray-50">
+
+    <%- include("../partials/navbar") %>
+
+    <%- include("../partials/mobile-menu") %>
+
+    <main class="pt-24">
+
+        <%- body %>
+
+    </main>
+
+    <%- include("../partials/footer") %>
+
+    <script>
+
+        const menuBtn = document.getElementById("menuBtn");
+        const closeBtn = document.getElementById("closeMenu");
+        const mobileMenu = document.getElementById("mobileMenu");
+
+        if(menuBtn){
+            menuBtn.onclick = () => {
+                mobileMenu.style.left = "0";
+            };
+        }
+
+        if(closeBtn){
+            closeBtn.onclick = () => {
+                mobileMenu.style.left = "-100%";
+            };
+        }
+
+    </script>
+
+</body>
+
+</html>

@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Payment Failed</title>
+    <link rel="stylesheet" href="/css/output.css">
+</head>
+
+<body class="bg-gray-100">
+
+    <%- include("../partials/navbar") %>
+
+    <main class="pt-28">
+
+        <section class="max-w-2xl mx-auto px-6 py-16">
+
+            <div class="bg-white rounded-3xl shadow-lg p-10 text-center">
+
+                <div class="text-6xl">❌</div>
+
+                <h1 class="text-4xl font-black mt-6">
+
+                    Payment Failed
+
+                </h1>
+
+                <p class="text-gray-500 mt-4">
+
+                    Your payment could not be completed.
+                </p>
+
+                <div class="mt-8 flex justify-center gap-4">
+
+                    <a
+                        href="/checkout"
+                        class="bg-black text-white px-6 py-3 rounded-xl">
+
+                        Try Again
+
+                    </a>
+
+                    <a
+                        href="/cart"
+                        class="border border-black px-6 py-3 rounded-xl">
+
+                        Back To Cart
+
+                    </a>
+
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+</body>
+
+</html>

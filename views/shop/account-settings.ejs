@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title><%= title %></title>
+
+    <link rel="stylesheet" href="/css/output.css">
+
+</head>
+
+<body class="bg-gray-100">
+
+    <%- include("../partials/navbar") %>
+
+    <main class="pt-28">
+
+        <section class="max-w-6xl mx-auto px-6 py-12">
+
+            <h1 class="text-5xl font-black mb-10">
+
+                Account Settings
+
+            </h1>
+
+            <div class="grid lg:grid-cols-2 gap-8">
+
+                <!-- Profile Settings -->
+
+                <div class="bg-white rounded-2xl shadow p-8">
+
+                    <h2 class="text-2xl font-bold mb-6">
+
+                        Profile Information
+
+                    </h2>
+
+                    <form
+                        action="/account/settings/profile"
+                        method="POST">
+
+                        <input
+                            type="hidden"
+                            name="userId"
+                            value="<%= user._id %>">
+
+                        <div class="space-y-5">
+
+                            <input
+                                type="text"
+                                name="name"
+                                value="<%= user.name %>"
+                                class="w-full border rounded-xl px-4 py-3">
+
+                            <input
+                                type="email"
+                                name="email"
+                                value="<%= user.email %>"
+                                class="w-full border rounded-xl px-4 py-3">
+
+                            <input
+                                type="text"
+                                name="phone"
+                                value="<%= user.phone || '' %>"
+                                class="w-full border rounded-xl px-4 py-3">
+
+                            <button
+                                class="bg-black text-white px-8 py-3 rounded-xl">
+
+                                Save Changes
+
+                            </button>
+
+                        </div>
+
+                    </form>
+
+                </div>
+
+                <!-- Password Settings -->
+
+                <div class="bg-white rounded-2xl shadow p-8">
+
+                    <h2 class="text-2xl font-bold mb-6">
+
+                        Change Password
+
+                    </h2>
+
+                    <form
+                        action="/account/settings/password"
+                        method="POST">
+
+                        <input
+                            type="hidden"
+                            name="userId"
+                            value="<%= user._id %>">
+
+                        <div class="space-y-5">
+
+                            <input
+                                type="password"
+                                name="currentPassword"
+                                placeholder="Current Password"
+                                required
+                                class="w-full border rounded-xl px-4 py-3">
+
+                            <input
+                                type="password"
+                                name="newPassword"
+                                placeholder="New Password"
+                                required
+                                class="w-full border rounded-xl px-4 py-3">
+
+                            <button
+                                class="bg-black text-white px-8 py-3 rounded-xl">
+
+                                Update Password
+
+                            </button>
+
+                        </div>
+
+                    </form>
+
+                </div>
+
+            </div>
+
+            <!-- Danger Zone -->
+
+            <div class="bg-white rounded-2xl shadow p-8 mt-8">
+
+                <h2 class="text-2xl font-bold text-red-600">
+
+                    Danger Zone
+
+                </h2>
+
+                <p class="text-gray-500 mt-2">
+
+                    Permanently delete your account.
+
+                </p>
+
+                <form
+                    action="/account/delete"
+                    method="POST"
+                    class="mt-6">
+
+                    <button
+                        class="bg-red-600 text-white px-8 py-3 rounded-xl">
+
+                        Delete Account
+
+                    </button>
+
+                </form>
+
+            </div>
+
+        </section>
+
+    </main>
+
+    <%- include("../partials/footer") %>
+
+</body>
+
+</html>

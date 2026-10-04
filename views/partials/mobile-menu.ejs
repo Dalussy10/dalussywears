@@ -1,0 +1,63 @@
+<div id="mobileMenu" class="fixed top-0 left-full h-screen w-72 bg-white z-50 shadow-xl transition-all duration-300">
+
+    <div class="flex justify-between items-center p-5 border-b">
+
+        <h2 class="text-2xl font-bold">
+
+            DALUSSY
+
+        </h2>
+
+        <button id="closeMenu">
+
+            ✕
+
+        </button>
+
+    </div>
+
+    <div class="flex flex-col p-5 gap-4">
+
+        <a href="/">Home</a>
+
+        <a href="/shop">Shop</a>
+
+        <a href="/new-arrivals">New Arrivals</a>
+
+        <a href="/categories">Categories</a>
+
+        <a href="/wishlist">
+
+            Wishlist (<%= wishlistCount %>)
+
+        </a>
+
+        <a href="/cart">
+
+            Cart (<%= cartCount %>)
+
+        </a>
+
+        <a href="/contact">
+
+            Contact</a>
+
+        <% if(user){ %>
+
+            <a href="/dashboard">Dashboard</a>
+
+            <a href="/orders">Orders</a>
+
+            <a href="/logout">Logout</a>
+
+            <% } else { %>
+
+                <a href="/login">Login</a>
+
+                <a href="/register">Register</a>
+
+                <% } %>
+
+    </div>
+
+</div>

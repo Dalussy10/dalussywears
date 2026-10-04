@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>
+        <%= title %>
+    </title>
+
+    <link rel="stylesheet" href="/css/output.css">
+
+</head>
+
+<body class="bg-gray-100">
+
+    <%- include("../partials/navbar") %>
+        <%- include("../partials/mobile-menu") %>
+
+            <main class="pt-28">
+
+                <section class="max-w-7xl mx-auto px-6 py-10">
+
+                    <div class="grid lg:grid-cols-2 gap-12">
+
+                        <!-- Product Image -->
+
+                        <div>
+
+                            <div class="bg-white rounded-2xl overflow-hidden shadow">
+
+                                <img src="/uploads/<%= product.image %>" alt="<%= product.name %>"
+                                    class="w-full h-150 object-cover">
+
+                            </div>
+
+                        </div>
+
+                        <!-- Product Details -->
+ <% if (isWishlisted) { %>
+
+                            <form action="/wishlist/remove/<%= product._id %>" method="POST">
+
+                                <button class="bg-red-500 text-white px-5 py-3 rounded-lg">
+                                    Remove from Wishlist
+                                </button>
+
+                            </form>
+
+                            <% } else { %>
+
+                                <form action="/wishlist/add/<%= product._id %>" method="POST">
+
+                                    <button class="bg-black text-white px-5 py-3 rounded-lg">
+                                        Add to Wishlist
+                                    </button>
+
+                                </form>
+
+                                <% } %>
+
+                        <div>
+
+                            <p class="uppercase text-sm tracking-widest text-gray-500">
+
+                                <%= product.category %>
+
+                            </p>
+
+                            <h1 class="text-5xl font-black mt-3">
+
+                                <%= product.name %>
+
+                            </h1>
+
+                            <div class="mt-6">
+
+                                <span class="text-4xl font-bold">
+
+                                    ₦<%= Number(product.price).toLocaleString() %>
+
+                                </span>
+
+                            </div>
+
+                            <div class="mt-6">
+
+                                <% if(product.stock> 0){ %>
+
+                                    <span class="bg-green-100 text-green-700 px-4 py-2 rounded-full">
+
+                                        In Stock (<%= product.stock %>)
+
+                                    </span>
+
+                                    <% } else { %>
+
+                                        <span class="bg-red-100 text-red-700 px-4 py-2 rounded-full">
+
+                                            Out Of Stock
+
+                                        </span>
+
+                                        <% } %>
+
+                            </div>
+
+                            <!-- Sizes -->
+
+                            <div class="mt-10">
+
+                                <h3 class="font-semibold mb-4">
+
+                                    Select Size
+
+                                </h3>
+
+                                <div class="flex gap-3">
+
+                                    <button class="border px-5 py-3 rounded-lg">S</button>
+                                    <button class="border px-5 py-3 rounded-lg">M</button>
+                                    <button class="border px-5 py-3 rounded-lg">L</button>
+                                    <button class="border px-5 py-3 rounded-lg">XL</button>
+
+                                </div>
+
+                            </div>
+
+<section class="mt-16">
+
+    <h2 class="text-3xl font-bold mb-6">
+
+        Customer Reviews
+
+    </h2>
+
+    <div class="mb-8">
+
+        <div class="text-5xl font-black">
+
+            <%= averageRating %> ★
+
+        </div>
+
+        <p class="text-gray-500">
+
+            Based on <%= reviews.length %> reviews
+
+        </p>
+
+    </div>
+
+    <% if(user){ %>
+
+        <form
+            action="/product/<%= product._id %>/review"
+            method="POST"
+            class="bg-white rounded-2xl shadow p-6 mb-10">
+
+            <select
+                name="rating"
+                required
+                class="w-full border rounded-xl p-3 mb-4">
+
+                <option value="">Select Rating</option>
+                <option value="5">★★★★★</option>
+                <option value="4">★★★★☆</option>
+                <option value="3">★★★☆☆</option>
+                <option value="2">★★☆☆☆</option>
+                <option value="1">★☆☆☆☆</option>
+
+            </select>
+
+            <textarea
+                name="comment"
+                required
+                rows="4"
+                placeholder="Write your review..."
+                class="w-full border rounded-xl p-3 mb-4"></textarea>
+
+            <button
+                class="bg-black text-white px-8 py-3 rounded-xl">
+
+                Submit Review
+
+            </button>
+
+        </form>
+
+    <% } %>
+
+    <div class="space-y-5">
+
+    <% reviews.forEach(review => { %>
+
+        <div class="bg-white rounded-2xl shadow p-6">
+
+            <div class="flex justify-between">
+
+                <h3 class="font-bold">
+
+                    <%= review.customerName %>
+
+                </h3>
+
+                <span>
+
+                    <%= "★".repeat(review.rating) %>
+                </span>
+
+            </div>
+
+            <p class="text-gray-600 mt-3">
+
+                <%= review.comment %>
+
+            </p>
+
+            <p class="text-sm text-gray-400 mt-3">
+
+                <%= review.createdAt.toDateString() %>
+
+            </p>
+
+        </div>
+
+    <% }) %>
+
+</div>
+
+                            <!-- Quantity -->
+
+                            <div class="mt-10">
+
+                                <h3 class="font-semibold mb-4">
+
+                                    Quantity
+
+                                </h3>
+
+                                <div class="flex items-center gap-4">
+
+                                    <button onclick="decreaseQty()" class="w-12 h-12 bg-gray-200 rounded-lg">
+
+                                        -
+
+                                    </button>
+
+                                    <input id="qty" type="number" value="1" min="1"
+                                        class="w-20 text-center border rounded-lg py-3">
+
+                                    <button onclick="increaseQty()" class="w-12 h-12 bg-gray-200 rounded-lg">
+
+                                        +
+
+                                    </button>
+
+                                </div>
+
+                            </div>
+
+                            <!-- Actions -->
+
+                            <div class="flex gap-4 mt-10">
+
+                                <form action="/cart/add/<%= product._id %>" method="POST" class="flex-1">
+
+                                    <button class="w-full bg-black text-white py-4 rounded-xl text-lg font-semibold">
+
+                                        Add To Cart
+
+                                    </button>
+
+                                </form>
+
+                                <form action="/wishlist/add/<%= product._id %>" method="POST">
+
+                                    <button class="w-16 h-16 bg-white rounded-xl shadow">
+
+                                        ❤️
+
+                                    </button>
+
+                                </form>
+
+                            </div>
+
+                            <!-- Description -->
+
+                            <div class="mt-12">
+
+                                <h2 class="text-2xl font-bold mb-4">
+
+                                    Product Description
+
+                                </h2>
+
+                                <p class="text-gray-600 leading-8">
+
+                                    <%= product.description || "Premium quality product designed for comfort and style."
+                                        %>
+
+                                </p>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </section>
+
+                <!-- Related Products -->
+
+                <section class="max-w-7xl mx-auto px-6 py-20">
+
+                    <h2 class="text-4xl font-bold mb-10">
+
+                        Related Products
+
+                    </h2>
+
+                    <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-8">
+
+                        <% relatedProducts.forEach(item=> { %>
+
+                            <div class="bg-white rounded-xl overflow-hidden shadow">
+
+                                <img src="/uploads/<%= item.image %>" class="w-full h-72 object-cover">
+
+                                <div class="p-5">
+
+                                    <h3 class="font-semibold">
+
+                                        <%= item.name %>
+
+                                    </h3>
+
+                                    <p class="mt-3 font-bold">
+
+                                        ₦<%= Number(item.price).toLocaleString() %>
+
+                                    </p>
+
+                                    <a href="/product/<%= item._id %>"
+                                        class="block mt-4 bg-black text-white text-center py-3 rounded-lg">
+
+                                        View Product
+
+                                    </a>
+
+                                </div>
+
+                            </div>
+
+                            <% }) %>
+
+                    </div>
+
+                </section>
+
+            </main>
+
+            <%- include("../partials/footer") %>
+
+                <script>
+
+                    function increaseQty() {
+
+                        const qty = document.getElementById("qty");
+
+                        qty.value = Number(qty.value) + 1;
+
+                    }
+
+                    function decreaseQty() {
+
+                        const qty = document.getElementById("qty");
+
+                        if (qty.value > 1) {
+
+                            qty.value = Number(qty.value) - 1;
+
+                        }
+
+                    }
+
+                </script>
+
+</body>
+
+</html>

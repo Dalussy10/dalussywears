@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Admin Profile | Dalussy Wears</title>
+
+    <link rel="stylesheet" href="/css/output.css">
+
+</head>
+
+<body class="bg-gray-100">
+
+    <div class="flex min-h-screen">
+
+        <!-- Sidebar -->
+
+        <%- include("partials/admin-sidebar") %>
+
+            <!-- Main -->
+
+            <main class="flex-1 ml-64 p-10">
+
+                <!-- Page Header -->
+
+                <div class="mb-8">
+
+                    <h1 class="text-4xl font-bold">
+
+                        My Profile
+
+                    </h1>
+
+                    <p class="text-gray-500 mt-2">
+
+                        Manage your account information and security settings.
+
+                    </p>
+
+                </div>
+
+                <div class="grid lg:grid-cols-3 gap-8">
+
+                    <!-- Left Card -->
+
+                    <div class="bg-white rounded-2xl shadow-lg p-8 text-center">
+
+                        <img src="<%= admin.image || '/images/avatar.png' %>"
+                            class="w-40 h-40 rounded-full object-cover mx-auto border-4 border-gray-200">
+
+                        <h2 class="text-2xl font-bold mt-6">
+
+                            <%= admin.name %>
+
+                        </h2>
+
+                        <p class="text-gray-500 mt-2">
+
+                            <%= admin.email %>
+
+                        </p>
+
+                        <span class="inline-block mt-4 bg-black text-white px-4 py-2 rounded-full">
+
+                            Administrator
+
+                        </span>
+
+                        <div class="mt-8">
+
+                            <label class="block font-medium mb-2">
+
+                                Change Profile Picture
+
+                            </label>
+
+                            <input type="file" class="w-full">
+
+                        </div>
+
+                    </div>
+
+                    <!-- Right Side -->
+
+                    <div class="lg:col-span-2 space-y-8">
+
+                        <!-- Personal Information -->
+
+                        <div class="bg-white rounded-2xl shadow-lg p-8">
+
+                            <h2 class="text-2xl font-semibold mb-6">
+
+                                Personal Information
+
+                            </h2>
+
+                            <form action="/admin/profile/update" method="POST">
+
+                                <div class="grid md:grid-cols-2 gap-6">
+
+                                    <div>
+
+                                        <label class="block mb-2 font-medium">
+
+                                            Full Name
+
+                                        </label>
+
+                                        <input type="text" name="name" value="<%= admin.name %>"
+                                            class="w-full border rounded-xl px-4 py-3">
+
+                                    </div>
+
+                                    <div>
+
+                                        <label class="block mb-2 font-medium">
+
+                                            Email
+
+                                        </label>
+
+                                        <input type="email" name="email" value="<%= admin.email %>"
+                                            class="w-full border rounded-xl px-4 py-3">
+
+                                    </div>
+
+                                    <div>
+
+                                        <label class="block mb-2 font-medium">
+
+                                            Phone
+
+                                        </label>
+
+                                        <input type="text" name="phone" value="<%= admin.phone || '' %>"
+                                            class="w-full border rounded-xl px-4 py-3">
+
+                                    </div>
+
+                                    <div>
+
+                                        <label class="block mb-2 font-medium">
+
+                                            Role
+
+                                        </label>
+
+                                        <input type="text" value="Administrator" disabled
+                                            class="w-full border rounded-xl bg-gray-100 px-4 py-3">
+
+                                    </div>
+
+                                </div>
+
+                                <button class="mt-8 bg-black text-white px-8 py-3 rounded-xl hover:bg-gray-800">
+
+                                    Save Changes
+
+                                </button>
+
+                            </form>
+
+                        </div>
+
+                        <!-- Change Password -->
+
+                        <div class="bg-white rounded-2xl shadow-lg p-8">
+
+                            <h2 class="text-2xl font-semibold mb-6">
+
+                                Change Password
+
+                            </h2>
+
+                            <form action="/admin/profile/password" method="POST">
+
+                                <div class="space-y-5">
+
+                                    <div>
+
+                                        <label class="block mb-2">
+
+                                            Current Password
+
+                                        </label>
+
+                                        <input type="password" name="currentPassword"
+                                            class="w-full border rounded-xl px-4 py-3">
+
+                                    </div>
+
+                                    <div>
+
+                                        <label class="block mb-2">
+
+                                            New Password
+
+                                        </label>
+
+                                        <input type="password" name="newPassword"
+                                            class="w-full border rounded-xl px-4 py-3">
+
+                                    </div>
+
+                                    <div>
+
+                                        <label class="block mb-2">
+
+                                            Confirm Password
+
+                                        </label>
+
+                                        <input type="password" name="confirmPassword"
+                                            class="w-full border rounded-xl px-4 py-3">
+
+                                    </div>
+
+                                </div>
+
+                                <button class="mt-8 bg-blue-600 text-white px-8 py-3 rounded-xl hover:bg-blue-700">
+
+                                    Update Password
+
+                                </button>
+
+                            </form>
+
+                        </div>
+
+                        <!-- Account Statistics -->
+
+                        <div class="grid md:grid-cols-3 gap-6">
+
+                            <div class="bg-white rounded-2xl shadow p-6 text-center">
+
+                                <p class="text-gray-500">
+
+                                    Total Products
+
+                                </p>
+
+                                <h2 class="text-4xl font-bold mt-3">
+
+                                    <%= stats.products || 0 %>
+
+                                </h2>
+
+                            </div>
+
+                            <div class="bg-white rounded-2xl shadow p-6 text-center">
+
+                                <p class="text-gray-500">
+
+                                    Orders Managed
+
+                                </p>
+
+                                <h2 class="text-4xl font-bold mt-3">
+
+                                    <%= stats.orders || 0 %>
+
+                                </h2>
+
+                            </div>
+
+                            <div class="bg-white rounded-2xl shadow p-6 text-center">
+
+                                <p class="text-gray-500">
+
+                                    Customers
+
+                                </p>
+
+                                <h2 class="text-4xl font-bold mt-3">
+
+                                    <%= stats.customers || 0 %>
+
+                                </h2>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </main>
+
+    </div>
+
+</body>
+
+</html>

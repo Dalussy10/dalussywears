@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>
+        <%= customer.name %> | Customer Details
+    </title>
+
+    <link rel="stylesheet" href="/css/output.css">
+
+</head>
+
+<body class="bg-gray-100">
+
+    <div class="flex min-h-screen">
+
+        <!-- Sidebar -->
+
+        <%- include('../partials/admin-sidebar') %>
+
+            <!-- Main -->
+
+            <main class="flex-1 ml-72 p-8">
+
+                <!-- Header -->
+
+                <div class="flex justify-between items-center mb-8">
+
+                    <div>
+
+                        <h1 class="text-4xl font-bold">
+
+                            Customer Details
+
+                        </h1>
+
+                        <p class="text-gray-500 mt-2">
+
+                            View customer profile and order history
+
+                        </p>
+
+                    </div>
+
+                    <a href="/admin/customers" class="bg-black text-white px-6 py-3 rounded-xl hover:bg-gray-800">
+
+                        Back to Customers
+
+                    </a>
+
+                </div>
+
+                <!-- Profile Card -->
+
+                <div class="bg-white rounded-2xl shadow-lg p-8 mb-8">
+
+                    <div class="flex flex-col md:flex-row items-center gap-8">
+
+                        <div
+                            class="w-28 h-28 rounded-full bg-black text-white flex items-center justify-center text-5xl font-bold">
+
+                            <%= customer.name.charAt(0).toUpperCase() %>
+
+                        </div>
+
+                        <div class="flex-1">
+
+                            <h2 class="text-3xl font-bold">
+
+                                <%= customer.name %>
+
+                            </h2>
+
+                            <p class="text-gray-500 mt-2">
+
+                                <%= customer.email %>
+
+                            </p>
+
+                            <p class="text-gray-500">
+
+                                <%= customer.phone || "No phone number" %>
+
+                            </p>
+
+                            <p class="text-gray-500">
+
+                                Joined:
+
+                                <%= customer.createdAt.toLocaleDateString() %>
+
+                            </p>
+
+                        </div>
+
+                        <div>
+
+                            <% if(customer.active){ %>
+
+                                <span class="bg-green-100 text-green-700 px-4 py-2 rounded-full">
+
+                                    Active
+
+                                </span>
+
+                                <% } else { %>
+
+                                    <span class="bg-gray-200 text-gray-700 px-4 py-2 rounded-full">
+
+                                        Inactive
+
+                                    </span>
+
+                                    <% } %>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+                <!-- Statistics -->
+
+                <div class="grid md:grid-cols-3 gap-6 mb-8">
+
+                    <div class="bg-white rounded-2xl shadow p-6">
+
+                        <p class="text-gray-500">
+
+                            Total Orders
+
+                        </p>
+
+                        <h2 class="text-4xl font-bold mt-2">
+
+                            <%= customer.orders || 0 %>
+
+                        </h2>
+
+                    </div>
+
+                    <div class="bg-white rounded-2xl shadow p-6">
+
+                        <p class="text-gray-500">
+
+                            Total Spent
+
+                        </p>
+
+                        <h2 class="text-4xl font-bold mt-2">
+
+                            ₦<%= (customer.totalSpent || 0).toLocaleString() %>
+
+                        </h2>
+
+                    </div>
+
+                    <div class="bg-white rounded-2xl shadow p-6">
+
+                        <p class="text-gray-500">
+
+                            Wishlist Items
+
+                        </p>
+
+                        <h2 class="text-4xl font-bold mt-2">
+
+                            <%= customer.wishlistCount || 0 %>
+
+                        </h2>
+
+                    </div>
+
+                </div>
+
+                <!-- Address -->
+
+                <div class="bg-white rounded-2xl shadow-lg p-8 mb-8">
+
+                    <h2 class="text-2xl font-semibold mb-4">
+
+                        Shipping Address
+
+                    </h2>
+
+                    <p class="text-gray-600">
+
+                        <%= customer.address || "No address provided." %>
+
+                    </p>
+
+                </div>
+
+                <!-- Recent Orders -->
+
+                <div class="bg-white rounded-2xl shadow-lg overflow-hidden">
+
+                    <div class="p-6 border-b">
+
+                        <h2 class="text-2xl font-semibold">
+
+                            Order History
+
+                        </h2>
+
+                    </div>
+
+                    <table class="w-full">
+
+                        <thead class="bg-gray-50">
+
+                            <tr>
+
+                                <th class="text-left p-5">Order ID</th>
+                                <th class="text-left p-5">Date</th>
+                                <th class="text-left p-5">Total</th>
+                                <th class="text-left p-5">Status</th>
+                                <th class="text-left p-5">Action</th>
+
+                            </tr>
+
+                        </thead>
+
+                        <tbody>
+
+                            <% if(orders.length> 0){ %>
+
+                                <% orders.forEach(order=>{ %>
+
+                                    <tr class="border-t hover:bg-gray-50">
+
+                                        <td class="p-5">
+
+                                            #<%= order.orderNumber %>
+
+                                        </td>
+
+                                        <td class="p-5">
+
+                                            <%= order.createdAt.toLocaleDateString() %>
+
+                                        </td>
+
+                                        <td class="p-5">
+
+                                            ₦<%= order.total.toLocaleString() %>
+
+                                        </td>
+
+                                        <td class="p-5">
+
+                                            <span class="px-3 py-1 rounded-full bg-green-100 text-green-700">
+
+                                                <%= order.status %>
+
+                                            </span>
+
+                                        </td>
+
+                                        <td class="p-5">
+
+                                            <a href="/admin/orders/<%= order._id %>"
+                                                class="bg-black text-white px-4 py-2 rounded-lg">
+
+                                                View
+
+                                            </a>
+
+                                        </td>
+
+                                    </tr>
+
+                                    <% }) %>
+
+                                        <% } else { %>
+
+                                            <tr>
+
+                                                <td colspan="5" class="text-center py-16 text-gray-500">
+
+                                                    No orders found.
+
+                                                </td>
+
+                                            </tr>
+
+                                            <% } %>
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+            </main>
+
+    </div>
+
+</body>
+
+</html>

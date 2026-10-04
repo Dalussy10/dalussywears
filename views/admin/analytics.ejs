@@ -1,0 +1,422 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Analytics | Dalussy Wears Admin</title>
+
+    <link rel="stylesheet" href="/css/output.css">
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+</head>
+
+<body class="bg-gray-100">
+
+    <div class="flex min-h-screen">
+
+        <!-- Sidebar -->
+
+        <%- include("partials/admin-sidebar") %>
+
+            <!-- Main -->
+
+            <main class="flex-1 ml-64 p-10">
+
+                <!-- Header -->
+
+                <div class="flex justify-between items-center mb-8">
+
+                    <div>
+
+                        <h1 class="text-4xl font-bold">
+
+                            Analytics Dashboard
+
+                        </h1>
+
+                        <p class="text-gray-500 mt-2">
+
+                            Sales and business performance overview
+
+                        </p>
+
+                    </div>
+
+                </div>
+
+                <!-- Stats -->
+
+                <div class="grid lg:grid-cols-4 gap-6 mb-8">
+
+                    <div class="bg-white p-6 rounded-2xl shadow">
+
+                        <p class="text-gray-500">
+
+                            Revenue
+
+                        </p>
+
+                        <h2 class="text-4xl font-bold mt-2">
+
+                            ₦<%= revenue || 0 %>
+
+                        </h2>
+
+                    </div>
+
+                    <div class="bg-white p-6 rounded-2xl shadow">
+
+                        <p class="text-gray-500">
+
+                            Orders
+
+                        </p>
+
+                        <h2 class="text-4xl font-bold mt-2">
+
+                            <%= totalOrders || 0 %>
+
+                        </h2>
+
+                    </div>
+
+                    <div class="bg-white p-6 rounded-2xl shadow">
+
+                        <p class="text-gray-500">
+
+                            Customers
+
+                        </p>
+
+                        <h2 class="text-4xl font-bold mt-2">
+
+                            <%= totalCustomers || 0 %>
+
+                        </h2>
+
+                    </div>
+
+                    <div class="bg-white p-6 rounded-2xl shadow">
+
+                        <p class="text-gray-500">
+
+                            Products
+
+                        </p>
+
+                        <h2 class="text-4xl font-bold mt-2">
+
+                            <%= totalProducts || 0 %>
+
+                        </h2>
+
+                    </div>
+
+                </div>
+
+                <!-- Chart -->
+
+                <div class="bg-white rounded-2xl shadow p-8 mb-8">
+
+                    <h2 class="text-2xl font-semibold mb-6">
+
+                        Monthly Sales
+
+                    </h2>
+
+                    <canvas id="salesChart"></canvas>
+
+                </div>
+
+                <!-- Grid -->
+
+                <div class="grid lg:grid-cols-2 gap-8">
+
+                    <!-- Top Products -->
+
+                    <div class="bg-white rounded-2xl shadow">
+
+                        <div class="p-6 border-b">
+
+                            <h2 class="text-2xl font-semibold">
+
+                                Top Selling Products
+
+                            </h2>
+
+                        </div>
+
+                        <div class="divide-y">
+
+                            <% if(topProducts.length> 0){ %>
+
+                                <% topProducts.forEach(product=>{ %>
+
+                                    <div class="flex justify-between items-center p-5">
+
+                                        <div>
+
+                                            <h3 class="font-semibold">
+
+                                                <%= product.name %>
+
+                                            </h3>
+
+                                            <p class="text-sm text-gray-500">
+
+                                                <%= product.sales %> Sold
+
+                                            </p>
+
+                                        </div>
+
+                                        <span class="font-bold">
+
+                                            ₦<%= product.revenue.toLocaleString() %>
+
+                                        </span>
+
+                                    </div>
+
+                                    <% }) %>
+
+                                        <% }else{ %>
+
+                                            <p class="p-8 text-gray-500">
+
+                                                No data available.
+
+                                            </p>
+
+                                            <% } %>
+
+                        </div>
+
+                    </div>
+
+                    <!-- Low Stock -->
+
+                    <div class="bg-white rounded-2xl shadow">
+
+                        <div class="p-6 border-b">
+
+                            <h2 class="text-2xl font-semibold text-red-600">
+
+                                Low Stock Alert
+
+                            </h2>
+
+                        </div>
+
+                        <div class="divide-y">
+
+                            <% if(lowStock.length> 0){ %>
+
+                                <% lowStock.forEach(product=>{ %>
+
+                                    <div class="flex justify-between p-5">
+
+                                        <span>
+
+                                            <%= product.name %>
+
+                                        </span>
+
+                                        <span class="text-red-600 font-bold">
+
+                                            <%= product.stock %> Left
+
+                                        </span>
+
+                                    </div>
+
+                                    <% }) %>
+
+                                        <% }else{ %>
+
+                                            <p class="p-8 text-gray-500">
+
+                                                No low stock products.
+
+                                            </p>
+
+                                            <% } %>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+                <!-- Recent Orders -->
+
+                <div class="bg-white rounded-2xl shadow mt-8 overflow-hidden">
+
+                    <div class="p-6 border-b">
+
+                        <h2 class="text-2xl font-semibold">
+
+                            Recent Orders
+
+                        </h2>
+
+                    </div>
+
+                    <table class="w-full">
+
+                        <thead class="bg-gray-50">
+
+                            <tr>
+
+                                <th class="text-left p-4">
+
+                                    Order
+
+                                </th>
+
+                                <th class="text-left p-4">
+
+                                    Customer
+
+                                </th>
+
+                                <th class="text-left p-4">
+
+                                    Amount
+
+                                </th>
+
+                                <th class="text-left p-4">
+
+                                    Status
+
+                                </th>
+
+                            </tr>
+
+                        </thead>
+
+                        <tbody>
+
+                            <% recentOrders.forEach(order=>{ %>
+
+                                <tr class="border-t">
+
+                                    <td class="p-4">
+
+                                        #<%= order.orderNumber %>
+
+                                    </td>
+
+                                    <td class="p-4">
+
+                                        <%= order.customerName %>
+
+                                    </td>
+
+                                    <td class="p-4">
+
+                                        ₦<%= order.total.toLocaleString() %>
+
+                                    </td>
+
+                                    <td class="p-4">
+
+                                        <span class="bg-green-100 text-green-700 px-3 py-1 rounded-full">
+
+                                            <%= order.status %>
+
+                                        </span>
+
+                                    </td>
+
+                                </tr>
+
+                                <% }) %>
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+            </main>
+
+    </div>
+
+    <script>
+
+        const ctx = document.getElementById("salesChart");
+
+        new Chart(ctx, {
+
+            type: "line",
+
+            data: {
+
+                labels: [
+
+                    "Jan",
+
+                    "Feb",
+
+                    "Mar",
+
+                    "Apr",
+
+                    "May",
+
+                    "Jun",
+
+                    "Jul",
+
+                    "Aug",
+
+                    "Sep",
+
+                    "Oct",
+
+                    "Nov",
+
+                    "Dec"
+
+                ],
+
+                datasets: [
+
+                    {
+
+                        label: "Monthly Sales",
+
+                        data: <% - JSON.stringify(monthlySales || [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]) %>,
+
+                        borderWidth: 3,
+
+                        tension: 0.4
+
+                    }
+
+                ]
+
+            },
+
+            options: {
+
+                responsive: true,
+
+                maintainAspectRatio: false
+
+            }
+
+        });
+
+    </script>
+
+</body>
+
+</html>

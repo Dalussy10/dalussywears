@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Checkout</title>
+
+    <link rel="stylesheet" href="/css/output.css">
+
+</head>
+
+<body class="bg-gray-100">
+
+    <%- include("../partials/navbar") %>
+        <%- include("../partials/mobile-menu") %>
+
+            <main class="pt-28">
+
+                <section class="max-w-7xl mx-auto px-6 py-10">
+
+                    <h1 class="text-5xl font-black mb-10">
+
+                        Checkout
+
+                    </h1>
+
+                    <div class="grid lg:grid-cols-3 gap-10">
+
+                        <!-- Customer Form -->
+
+                        <div class="lg:col-span-2">
+
+                            <form action="/checkout" method="POST" class="bg-white rounded-2xl shadow p-8">
+
+                                <h2 class="text-2xl font-bold mb-6">
+
+                                    Customer Information
+
+                                </h2>
+
+                                <div class="grid md:grid-cols-2 gap-5">
+
+                                    <input type="text" name="firstName" placeholder="First Name" required
+                                        class="border rounded-lg px-4 py-3">
+
+                                    <input type="text" name="lastName" placeholder="Last Name" required
+                                        class="border rounded-lg px-4 py-3">
+
+                                </div>
+
+                                <div class="grid md:grid-cols-2 gap-5 mt-5">
+
+                                    <input type="email" name="email" placeholder="Email Address" required
+                                        class="border rounded-lg px-4 py-3">
+
+                                    <input type="tel" name="phone" placeholder="Phone Number" required
+                                        class="border rounded-lg px-4 py-3">
+
+                                </div>
+
+                                <div class="mt-8">
+
+                                    <h2 class="text-2xl font-bold mb-6">
+
+                                        Shipping Address
+
+                                    </h2>
+
+                                    <textarea name="address" rows="4" required
+                                        class="border rounded-lg px-4 py-3 w-full"
+                                        placeholder="Enter delivery address"></textarea>
+
+                                    <div class="grid md:grid-cols-3 gap-5 mt-5">
+
+                                        <input type="text" name="city" placeholder="City"
+                                            class="border rounded-lg px-4 py-3">
+
+                                        <input type="text" name="state" placeholder="State"
+                                            class="border rounded-lg px-4 py-3">
+
+                                        <input type="text" name="country" value="Nigeria"
+                                            class="border rounded-lg px-4 py-3">
+
+                                    </div>
+
+                                </div>
+
+                                <div class="mt-8">
+
+                                    <h2 class="text-2xl font-bold mb-6">
+
+                                        Payment Method
+
+                                    </h2>
+
+                                    <div class="space-y-4">
+
+                                        <label class="flex items-center gap-3">
+
+                                            <input type="radio" name="paymentMethod" value="paystack" checked>
+
+                                            <span>Paystack</span>
+
+                                        </label>
+
+                                        <label class="flex items-center gap-3">
+
+                                            <input type="radio" name="paymentMethod" value="flutterwave">
+
+                                            <span>Flutterwave</span>
+
+                                        </label>
+
+                                    </div>
+
+                                </div>
+
+                                <button type="submit" class="w-full bg-black text-white py-4 rounded-xl mt-10">
+
+                                    Continue To Payment
+
+                                </button>
+
+                            </form>
+
+                        </div>
+                        <div class="bg-white rounded-2xl p-6 shadow">
+
+                            <h3 class="font-bold text-xl mb-4">
+
+                                Discount Code
+
+                            </h3>
+
+                            <div class="flex gap-3">
+
+                                <input type="text" id="couponCode" placeholder="Enter coupon"
+                                    class="border flex-1 rounded-xl px-4 py-3">
+
+                                <button onclick="applyCoupon()" class="bg-black text-white px-6 rounded-xl">
+
+                                    Apply
+
+                                </button>
+
+                            </div>
+
+                            <div id="couponResult" class="mt-4"></div>
+
+                        </div>
+                        <!-- Summary -->
+
+                        <div>
+
+                            <div class="bg-white rounded-2xl shadow p-6 sticky top-28">
+
+                                <h2 class="text-2xl font-bold mb-6">
+
+                                    Order Summary
+
+                                </h2>
+
+                                <% products.forEach(product=> { %>
+
+                                    <div class="flex justify-between py-2">
+
+                                        <span>
+
+                                            <%= product.name %>
+                                                x <%= product.quantity %>
+
+                                        </span>
+
+                                        <span>
+
+                                            ₦<%= Number(product.total).toLocaleString() %>
+
+                                        </span>
+
+                                    </div>
+
+                                    <% }) %>
+
+                                        <hr class="my-5">
+
+                                        <div class="flex justify-between">
+
+                                            <span>Subtotal</span>
+
+                                            <span>
+                                                ₦<%= Number(subtotal).toLocaleString() %>
+                                            </span>
+
+                                        </div>
+
+                                        <div class="flex justify-between mt-3">
+
+                                            <span>Shipping</span>
+
+                                            <span>
+                                                ₦<%= Number(shippingFee).toLocaleString() %>
+                                            </span>
+
+                                        </div>
+
+                                        <div class="flex justify-between font-bold text-xl mt-5">
+
+                                            <span>Total</span>
+
+                                            <span>
+                                                ₦<%= Number(grandTotal).toLocaleString() %>
+                                            </span>
+
+                                        </div>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </section>
+
+            </main>
+
+            <%- include("../partials/footer") %>
+
+<script>
+
+async function applyCoupon() {
+
+    const code =
+        document.getElementById(
+            "couponCode"
+        ).value;
+
+    const response =
+        await fetch("/apply-coupon", {
+
+            method: "POST",
+
+            headers: {
+                "Content-Type":
+                "application/json"
+            },
+
+            body: JSON.stringify({
+                code
+            })
+
+        });
+
+    const data =
+        await response.json();
+
+    const result =
+        document.getElementById(
+            "couponResult"
+        );
+
+    if(data.success){
+
+        result.innerHTML = `
+            <p class="text-green-600">
+                Coupon Applied:
+                ₦${data.discount}
+                Discount
+            </p>
+        `;
+
+    }else{
+
+        result.innerHTML = `
+            <p class="text-red-600">
+                ${data.message}
+            </p>
+        `;
+
+    }
+
+}
+
+</script>
+</body>
+</html>

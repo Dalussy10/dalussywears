@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title><%= title %></title>
+
+    <link rel="stylesheet" href="/css/output.css">
+
+</head>
+
+<body class="bg-gray-100">
+
+    <%- include("../partials/navbar") %>
+
+    <main class="pt-28">
+
+        <section class="max-w-6xl mx-auto px-6 py-12">
+
+            <h1 class="text-5xl font-black mb-10">
+
+                Order Tracking
+
+            </h1>
+
+            <!-- Order Info -->
+
+            <div class="bg-white rounded-2xl shadow p-8 mb-10">
+
+                <div class="grid md:grid-cols-2 gap-8">
+
+                    <div>
+
+                        <h2 class="text-2xl font-bold mb-4">
+
+                            Order Details
+
+                        </h2>
+
+                        <p>
+                            <strong>Order Number:</strong>
+                            #<%= order.orderNumber %>
+                        </p>
+
+                        <p class="mt-2">
+                            <strong>Status:</strong>
+                            <%= order.status %>
+                        </p>
+
+                        <p class="mt-2">
+                            <strong>Payment:</strong>
+                            <%= order.paymentStatus %>
+                        </p>
+
+                        <p class="mt-2">
+                            <strong>Total:</strong>
+                            ₦<%= Number(order.total).toLocaleString() %>
+                        </p>
+
+                    </div>
+
+                    <div>
+
+                        <h2 class="text-2xl font-bold mb-4">
+
+                            Delivery Address
+
+                        </h2>
+
+                        <p><%= order.customerName %></p>
+                        <p><%= order.address %></p>
+                        <p><%= order.phone %></p>
+                        <p><%= order.email %></p>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+            <!-- Progress Timeline -->
+
+            <div class="bg-white rounded-2xl shadow p-8 mb-10">
+
+                <h2 class="text-2xl font-bold mb-10">
+
+                    Delivery Progress
+
+                </h2>
+
+                <div class="space-y-8">
+
+                    <div class="flex items-center gap-4">
+                        <div class="w-10 h-10 rounded-full bg-green-500"></div>
+                        <span class="font-semibold">Order Received</span>
+                    </div>
+
+                    <div class="flex items-center gap-4">
+                        <div class="w-10 h-10 rounded-full
+                        <%= ['Confirmed','Shipped','Out For Delivery','Delivered'].includes(order.status)
+                        ? 'bg-green-500'
+                        : 'bg-gray-300' %>"></div>
+
+                        <span>Confirmed</span>
+                    </div>
+
+                    <div class="flex items-center gap-4">
+                        <div class="w-10 h-10 rounded-full
+                        <%= ['Shipped','Out For Delivery','Delivered'].includes(order.status)
+                        ? 'bg-green-500'
+                        : 'bg-gray-300' %>"></div>
+
+                        <span>Shipped</span>
+                    </div>
+
+                    <div class="flex items-center gap-4">
+                        <div class="w-10 h-10 rounded-full
+                        <%= ['Out For Delivery','Delivered'].includes(order.status)
+                        ? 'bg-green-500'
+                        : 'bg-gray-300' %>"></div>
+
+                        <span>Out For Delivery</span>
+                    </div>
+
+                    <div class="flex items-center gap-4">
+                        <div class="w-10 h-10 rounded-full
+                        <%= order.status === 'Delivered'
+                        ? 'bg-green-500'
+                        : 'bg-gray-300' %>"></div>
+
+                        <span>Delivered</span>
+                    </div>
+
+                </div>
+
+            </div>
+
+            <!-- Ordered Products -->
+
+            <div class="bg-white rounded-2xl shadow p-8">
+
+                <h2 class="text-2xl font-bold mb-8">
+
+                    Items Ordered
+
+                </h2>
+
+                <% if(order.items && order.items.length > 0){ %>
+
+                    <% order.items.forEach(item => { %>
+
+                        <div class="flex justify-between border-b py-4">
+
+                            <div>
+
+                                <h3 class="font-semibold">
+
+                                    <%= item.name %>
+
+                                </h3>
+
+                                <p class="text-gray-500">
+
+                                    Qty:
+                                    <%= item.quantity %>
+
+                                </p>
+
+                            </div>
+
+                            <div>
+
+                                ₦<%= Number(item.price).toLocaleString() %>
+
+                            </div>
+
+                        </div>
+
+                    <% }) %>
+
+                <% } else { %>
+
+                    <p class="text-gray-500">
+
+                        No items available.
+
+                    </p>
+
+                <% } %>
+
+            </div>
+
+        </section>
+
+    </main>
+
+    <%- include("../partials/footer") %>
+
+</body>
+
+</html>

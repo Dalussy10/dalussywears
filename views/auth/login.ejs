@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+    <title>Login</title>
+
+    <link rel="stylesheet" href="/css/output.css">
+
+</head>
+
+<body class="bg-gray-100">
+
+    <div class="min-h-screen flex items-center justify-center">
+
+        <div class="bg-white p-10 rounded-2xl shadow w-full max-w-md">
+
+            <h1 class="text-4xl font-black mb-8">
+
+                Welcome Back
+
+            </h1>
+
+            <form action="/login" method="POST">
+
+                <input type="email" name="email" placeholder="Email" required class="w-full border p-3 rounded-xl mb-4">
+
+                <input type="password" name="password" placeholder="Password" required
+                    class="w-full border p-3 rounded-xl mb-6">
+
+                <button class="w-full bg-black text-white py-3 rounded-xl">
+
+                    Login
+
+                </button>
+
+            </form>
+
+            <p class="mt-5 text-center">
+
+                No account?
+
+                <a href="/register" class="font-bold">
+
+                    Register
+
+                </a>
+
+            </p>
+
+        </div>
+
+    </div>
+
+</body>
+
+</html>

@@ -1,0 +1,351 @@
+<%- include("partials/header") %>
+
+    <body class="bg-gray-100">
+
+        <div class="flex min-h-screen">
+
+            <!-- Sidebar -->
+
+            <%- include("partials/admin-sidebar") %>
+
+                <!-- Main Content -->
+
+                <main class="flex-1 ml-64 p-10">
+
+                    <!-- Header -->
+
+                    <div class="flex justify-between items-center mb-8">
+
+                        <div>
+
+                            <h1 class="text-4xl font-bold">
+                                Orders
+                            </h1>
+
+                            <p class="text-gray-500 mt-2">
+                                Manage customer orders and deliveries
+                            </p>
+
+                        </div>
+
+                        <button class="bg-black text-white px-6 py-3 rounded-xl">
+
+                            Export Orders
+
+                        </button>
+
+                    </div>
+
+                    <!-- Statistics -->
+
+                    <div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-6 mb-8">
+
+                        <div class="bg-white rounded-2xl shadow p-6">
+
+                            <p class="text-gray-500">
+                                Total Orders
+                            </p>
+
+                            <h2 class="text-4xl font-bold mt-3">
+
+                                <%= totalOrders || 0 %>
+
+                            </h2>
+
+                        </div>
+
+                        <div class="bg-white rounded-2xl shadow p-6">
+
+                            <p class="text-gray-500">
+                                Pending
+                            </p>
+
+                            <h2 class="text-yellow-500 text-4xl font-bold mt-3">
+
+                                <%= pendingOrders || 0 %>
+
+                            </h2>
+
+                        </div>
+
+                        <div class="bg-white rounded-2xl shadow p-6">
+
+                            <p class="text-gray-500">
+                                Processing
+                            </p>
+
+                            <h2 class="text-blue-500 text-4xl font-bold mt-3">
+
+                                <%= processingOrders || 0 %>
+
+                            </h2>
+
+                        </div>
+
+                        <div class="bg-white rounded-2xl shadow p-6">
+
+                            <p class="text-gray-500">
+                                Delivered
+                            </p>
+
+                            <h2 class="text-green-600 text-4xl font-bold mt-3">
+
+                                <%= deliveredOrders || 0 %>
+
+                            </h2>
+
+                        </div>
+
+                    </div>
+
+                    <!-- Search -->
+
+                    <div class="bg-white rounded-2xl shadow p-6 mb-8">
+
+                        <div class="grid lg:grid-cols-4 gap-4">
+
+                            <input type="text" placeholder="Search order or customer..."
+                                class="border rounded-lg px-4 py-3">
+
+                            <select class="border rounded-lg px-4 py-3">
+
+                                <option>All Status</option>
+                                <option>Pending</option>
+                                <option>Processing</option>
+                                <option>Delivered</option>
+                                <option>Cancelled</option>
+
+                            </select>
+
+                            <input type="date" class="border rounded-lg px-4 py-3">
+
+                            <button class="bg-black text-white rounded-lg">
+
+                                Search
+
+                            </button>
+
+                        </div>
+
+                    </div>
+
+                    <!-- Orders Table -->
+
+                    <div class="bg-white rounded-2xl shadow overflow-hidden">
+
+                        <div class="overflow-x-auto">
+
+                            <table class="w-full">
+
+                                <thead class="bg-gray-50">
+
+                                    <tr>
+
+                                        <th class="text-left p-5">Order ID</th>
+                                        <th class="text-left p-5">Customer</th>
+                                        <th class="text-left p-5">Items</th>
+                                        <th class="text-left p-5">Total</th>
+                                        <th class="text-left p-5">Payment</th>
+                                        <th class="text-left p-5">Status</th>
+                                        <th class="text-left p-5">Date</th>
+                                        <th class="text-left p-5">Actions</th>
+
+                                    </tr>
+
+                                </thead>
+
+                                <tbody>
+
+                                    <% if(orders.length> 0){ %>
+
+                                        <% orders.forEach(order=>{ %>
+
+                                            <tr class="border-t hover:bg-gray-50">
+
+                                                <td class="p-5 font-semibold">
+
+                                                    #<%= order.orderNumber %>
+
+                                                </td>
+
+                                                <td class="p-5">
+
+                                                    <div>
+
+                                                        <p class="font-medium">
+
+                                                            <%= order.customerName %>
+
+                                                        </p>
+
+                                                        <p class="text-gray-500 text-sm">
+
+                                                            <%= order.email %>
+
+                                                        </p>
+
+                                                    </div>
+
+                                                </td>
+
+                                                <td class="p-5">
+
+                                                    <%= order.items.length %>
+
+                                                </td>
+
+                                                <td class="p-5 font-semibold">
+
+                                                    ₦<%= order.total.toLocaleString() %>
+
+                                                </td>
+
+                                                <td class="p-5">
+
+                                                    <%= order.paymentMethod %>
+
+                                                </td>
+
+                                                <td class="p-5">
+
+                                                    <% if(order.status==="Pending" ){ %>
+
+                                                        <span
+                                                            class="bg-yellow-100 text-yellow-700 px-3 py-1 rounded-full text-sm">
+                                                            Pending
+                                                        </span>
+
+                                                        <% } %>
+
+                                                            <% if(order.status==="Processing" ){ %>
+
+                                                                <span
+                                                                    class="bg-blue-100 text-blue-700 px-3 py-1 rounded-full text-sm">
+                                                                    Processing
+                                                                </span>
+
+                                                                <% } %>
+
+                                                                    <% if(order.status==="Delivered" ){ %>
+
+                                                                        <span
+                                                                            class="bg-green-100 text-green-700 px-3 py-1 rounded-full text-sm">
+                                                                            Delivered
+                                                                        </span>
+
+                                                                        <% } %>
+
+                                                                            <% if(order.status==="Cancelled" ){ %>
+
+                                                                                <span
+                                                                                    class="bg-red-100 text-red-700 px-3 py-1 rounded-full text-sm">
+                                                                                    Cancelled
+                                                                                </span>
+
+                                                                                <% } %>
+
+                                                </td>
+
+                                                <td class="p-5">
+
+                                                    <%= order.createdAt.toLocaleDateString() %>
+
+                                                </td>
+
+                                                <td class="p-5">
+
+                                                    <div class="flex gap-2">
+
+                                                        <a href="/admin/orders/<%= order._id %>"
+                                                            class="bg-black text-white px-4 py-2 rounded-lg text-sm">
+
+                                                            View
+
+                                                        </a>
+
+                                                        <a href="/admin/orders/edit/<%= order._id %>"
+                                                            class="bg-blue-600 text-white px-4 py-2 rounded-lg text-sm">
+
+                                                            Update
+
+                                                        </a>
+
+                                                    </div>
+
+                                                </td>
+
+                                            </tr>
+
+                                            <% }) %>
+
+                                                <% } else { %>
+
+                                                    <tr>
+
+                                                        <td colspan="8" class="text-center py-20">
+
+                                                            <h2 class="text-2xl font-semibold">
+
+                                                                No Orders Found
+
+                                                            </h2>
+
+                                                            <p class="text-gray-500 mt-2">
+
+                                                                Customer orders will appear here.
+
+                                                            </p>
+
+                                                        </td>
+
+                                                    </tr>
+
+                                                    <% } %>
+
+                                </tbody>
+
+                            </table>
+
+                        </div>
+
+                    </div>
+
+                    <!-- Pagination -->
+
+                    <div class="flex justify-between items-center mt-8">
+
+                        <p class="text-gray-500">
+
+                            Showing <%= orders.length %> orders
+
+                        </p>
+
+                        <div class="flex gap-2">
+
+                            <button class="border px-4 py-2 rounded-lg">
+
+                                Previous
+
+                            </button>
+
+                            <button class="bg-black text-white px-4 py-2 rounded-lg">
+
+                                1
+
+                            </button>
+
+                            <button class="border px-4 py-2 rounded-lg">
+
+                                Next
+
+                            </button>
+
+                        </div>
+
+                    </div>
+
+                </main>
+
+        </div>
+
+        <%- include("partials/footer") %>

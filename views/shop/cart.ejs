@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Shopping Cart</title>
+
+    <link rel="stylesheet" href="/css/output.css">
+
+</head>
+
+<body class="bg-gray-100">
+
+    <%- include("../partials/navbar") %>
+        <%- include("../partials/mobile-menu") %>
+
+            <main class="pt-28">
+
+                <section class="max-w-7xl mx-auto px-6 py-10">
+
+                    <h1 class="text-5xl font-black mb-10">
+
+                        Shopping Cart
+                    </h1>
+
+                    <% if(products.length> 0){ %>
+
+                        <div class="grid lg:grid-cols-3 gap-10">
+
+                            <!-- Cart Items -->
+
+                            <div class="lg:col-span-2 space-y-5">
+
+                                <% products.forEach(product=> { %>
+
+                                    <div class="bg-white rounded-xl p-5 flex gap-5 shadow">
+
+                                        <img src="/uploads/<%= product.image %>"
+                                            class="w-32 h-32 object-cover rounded-lg">
+
+                                        <div class="flex-1">
+
+                                            <h2 class="text-xl font-bold">
+
+                                                <%= product.name %>
+
+                                            </h2>
+
+                                            <p class="text-gray-500 mt-2">
+
+                                                <%= product.category %>
+
+                                            </p>
+
+                                            <p class="font-bold text-xl mt-3">
+
+                                                ₦<%= Number(product.price).toLocaleString() %>
+
+                                            </p>
+
+                                            <p class="mt-2">
+
+                                                Quantity:
+                                                <strong>
+                                                    <%= product.quantity %>
+                                                </strong>
+                                            </p>
+
+                                        </div>
+
+                                        <div class="text-right">
+
+                                            <p class="font-bold text-xl">
+
+                                                ₦<%= Number(product.total).toLocaleString() %>
+
+                                            </p>
+
+                                            <form action="/cart/remove/<%= product._id %>" method="POST">
+
+                                                <button class="mt-4 text-red-600">
+
+                                                    Remove
+
+                                                </button>
+
+                                            </form>
+
+                                        </div>
+
+                                    </div>
+
+                                    <% }) %>
+
+                            </div>
+
+                            <!-- Summary -->
+
+                            <div>
+
+                                <div class="bg-white rounded-xl shadow p-6">
+
+                                    <h2 class="text-2xl font-bold mb-6">
+
+                                        Order Summary
+
+                                    </h2>
+
+                                    <div class="space-y-4">
+
+                                        <div class="flex justify-between">
+
+                                            <span>Subtotal</span>
+
+                                            <span>
+
+                                                ₦<%= Number(subtotal).toLocaleString() %>
+
+                                            </span>
+
+                                        </div>
+
+                                        <div class="flex justify-between">
+
+                                            <span>Delivery</span>
+
+                                            <span>
+
+                                                ₦<%= Number(delivery).toLocaleString() %>
+
+                                            </span>
+
+                                        </div>
+
+                                        <hr>
+
+                                        <div class="flex justify-between text-xl font-bold">
+
+                                            <span>Total</span>
+
+                                            <span>
+
+                                                ₦<%= Number(grandTotal).toLocaleString() %>
+
+                                            </span>
+
+                                        </div>
+
+                                    </div>
+
+                                    <a href="/checkout"
+                                        class="block mt-8 bg-black text-white text-center py-4 rounded-xl">
+
+                                        Proceed To Checkout
+
+                                    </a>
+
+                                </div>
+
+                            </div>
+
+                        </div>
+
+                        <% } else { %>
+
+                            <div class="bg-white rounded-xl p-20 text-center shadow">
+
+                                <h2 class="text-3xl font-bold">
+
+                                    Your Cart Is Empty
+                                </h2>
+
+                                <p class="text-gray-500 mt-4">
+
+                                    Start shopping to add products.
+                                </p>
+
+                                <a href="/shop" class="inline-block mt-8 bg-black text-white px-8 py-4 rounded-xl">
+
+                                    Continue Shopping
+
+                                </a>
+
+                            </div>
+
+                            <% } %>
+
+                </section>
+
+            </main>
+
+            <%- include("../partials/footer") %>
+
+</body>
+
+</html>
